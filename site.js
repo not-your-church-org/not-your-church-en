@@ -219,6 +219,45 @@ const ALL_LANGS = ["en"];
       if (t[key] !== undefined) el.textContent = t[key];
     });
 
+    function sanitizeI18nHtml(raw) {
+      const allowed = new Set(["B", "STRONG", "I", "EM", "BR", "SPAN", "A"]);
+      const doc = new DOMParser().parseFromString(String(raw ?? ""), "text/html");
+      const clean = (parent, out) => {
+        parent.childNodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            out.appendChild(document.createTextNode(node.textContent));
+            return;
+          }
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          if (!allowed.has(node.tagName)) {
+            clean(node, out);
+            return;
+          }
+          const el = document.createElement(node.tagName.toLowerCase());
+          if (node.tagName === "A") {
+            const href = (node.getAttribute("href") || "").trim();
+            if (href && /^(?:https?:\/\/|mailto:|\.{0,2}\/|[a-zA-Z0-9._-]+(?:\.html|\/|#))/i.test(href) && !/^(?:javascript|data|vbscript):/i.test(href)) {
+              el.setAttribute("href", href);
+            }
+            if (node.getAttribute("target") === "_blank") {
+              el.setAttribute("target", "_blank");
+              el.setAttribute("rel", "noopener noreferrer");
+            }
+          } else if (node.tagName === "SPAN") {
+            const st = node.getAttribute("style") || "";
+            if (st && !/(?:url\s*\(|expression\s*\(|javascript:|behavior:)/i.test(st)) {
+              el.setAttribute("style", st);
+            }
+          }
+          clean(node, el);
+          out.appendChild(el);
+        });
+      };
+      const frag = document.createDocumentFragment();
+      clean(doc.body, frag);
+      return frag;
+    }
+
     const inSubdir = /\/(about|how|daily|faq|contact)(\/|$)/.test(location.pathname || "");
     document.querySelectorAll("[data-i18n-html]").forEach((el) => {
       const key = el.dataset.i18nHtml;
@@ -227,7 +266,7 @@ const ALL_LANGS = ["en"];
         if (inSubdir) {
           htmlVal = htmlVal.replace(/href="(privacy\.html|terms\.html)"/g, 'href="../$1"');
         }
-        el.innerHTML = htmlVal;
+        el.replaceChildren(sanitizeI18nHtml(htmlVal));
       }
     });
 
@@ -362,8 +401,9 @@ const ALL_LANGS = ["en"];
 
   let ghToken = "";
   let ghUnlocked = false;
+  // Security: keep the GitHub token in memory only; clear any previously stored copies.
   try {
-    ghToken = sessionStorage.getItem(STORAGE_KEY_GH_TOKEN) || "";
+    sessionStorage.removeItem(STORAGE_KEY_GH_TOKEN);
     localStorage.removeItem(STORAGE_KEY_GH_TOKEN);
   } catch (_) {}
 
@@ -379,7 +419,7 @@ const ALL_LANGS = ["en"];
         if (repo?.permissions?.push || repo?.permissions?.admin) {
           ghToken = token;
           ghUnlocked = true;
-          try { sessionStorage.setItem(STORAGE_KEY_GH_TOKEN, token); localStorage.removeItem(STORAGE_KEY_GH_TOKEN); } catch (_) {}
+          try { sessionStorage.removeItem(STORAGE_KEY_GH_TOKEN); localStorage.removeItem(STORAGE_KEY_GH_TOKEN); } catch (_) {}
           updateGhAuthUI();
           if (!silent && statusEl) {
             statusEl.className = "form-status success";
