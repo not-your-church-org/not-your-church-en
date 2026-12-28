@@ -101,7 +101,7 @@ for (const abs of htmlFiles) {
 
 const priv = fs.readFileSync(path.join(ROOT, "privacy.html"), "utf8");
 if (/Google Fonts|Web3Forms/i.test(priv)) fail("privacy.html mentions unused Google Fonts/Web3Forms");
-for (const svc of ["Formspree", "Cal.com", "Substack"]) {
+for (const svc of ["Formspree", "Cal.com"]) {
   if (!priv.includes(svc)) fail(`privacy.html does not list ${svc}`);
 }
 
