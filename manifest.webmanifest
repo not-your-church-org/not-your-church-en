@@ -1,0 +1,17 @@
+{
+  "name": "Not Your Church",
+  "short_name": "Not Your Church",
+  "description": "Honest conversations about faith and doubt.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7e6",
+  "theme_color": "#fff7e6",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
