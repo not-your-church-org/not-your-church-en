@@ -532,7 +532,7 @@ const ALL_LANGS = ["en"];
       const badge = i === 0 ? t.dailyBadgeToday : t.dailyBadgeArchive;
       const low = `${post.title} ${bodyStr}`.toLowerCase();
       const chatTopic = /hurt|church|waiter|trauma/.test(low) ? "church_hurt" : /peace|anxiet|war|weapon|calm/.test(low) ? "anxiety" : /doubt|ego|atheist|fanatic/.test(low) ? "doubt" : "reflection";
-      const chatUrl = `https://not-your-church-org.github.io/not-your-bible-chat/?topic=${chatTopic}&lang=en`;
+      const chatUrl = `https://draghiciu75-svg.github.io/lets-talk-about-the-soul/?topic=${chatTopic}&lang=en`;
       art.innerHTML = `
         ${thumb}
         <div class="daily-meta">
@@ -544,7 +544,7 @@ const ALL_LANGS = ["en"];
         <div class="daily-foot">
           <span>${escapeHtml(t.postAuthor)}</span>
           <div class="daily-share">
-            <a class="pill-btn" href="${chatUrl}" target="_blank" rel="noopener">Bible Chat ↗</a>
+            <a class="pill-btn" href="${chatUrl}" target="_blank" rel="noopener noreferrer">Bible Chat ↗</a>
             <button type="button" class="pill-btn" data-share="Instagram">Instagram</button>
             <button type="button" class="pill-btn" data-share="TikTok">TikTok</button>
             <button type="button" class="pill-btn admin-only" data-edit="${i}">Edit</button>
