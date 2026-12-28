@@ -1151,3 +1151,14 @@ footer a:hover { color: var(--ink); }
   .daily-card, .daily-card.featured-post { padding: 22px 20px; }
   details { padding: 18px 18px; }
 }
+
+/* Discreet cross-link to companion site */
+.cross-link {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.82;
+}
+.cross-link a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
