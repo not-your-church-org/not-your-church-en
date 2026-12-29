@@ -37,27 +37,126 @@ section.hero {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.04;
+  opacity: 0.72;
   pointer-events: none;
   z-index: 0;
-  filter: saturate(0.75) brightness(1.1);
+  filter: saturate(0.95) brightness(0.98);
+}
+section.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255, 250, 240, 0.36) 0%, rgba(255, 250, 240, 0.14) 55%, rgba(15, 23, 42, 0.12) 100%);
 }
 section.hero > :not(.nyc-hero-bg) {
   position: relative;
   z-index: 1;
+}
+section.hero .eyebrow {
+  display: inline-block;
+  background: rgba(255, 251, 243, 0.94);
+  color: #1e293b;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.28);
+}
+section.hero h1 {
+  color: #030712;
+  text-shadow: 0 2px 18px rgba(255, 250, 240, 0.96), 0 0 34px rgba(255, 250, 240, 0.92);
+}
+section.hero h1 em {
+  color: #d96b00;
+  text-shadow: 0 2px 18px rgba(255, 250, 240, 0.98), 0 0 30px rgba(255, 250, 240, 0.94);
 }
 section.hero .lead {
   color: #0f172a;
   font-weight: 600;
   font-size: clamp(1.06rem, 1.38vw, 1.18rem);
   line-height: 1.66;
-  background: rgba(255, 250, 240, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 251, 243, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   padding: 16px 20px;
   border-radius: 14px;
   border: 1px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.28);
+}
+
+/* ---------- Distinct Scenic Photo Backdrop for All Subpages ---------- */
+section.nyc-has-scenic-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: #1e293b;
+}
+.nyc-page-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+  filter: saturate(0.95) brightness(0.96);
+}
+section.nyc-has-scenic-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.28) 100%);
+}
+section.nyc-has-scenic-bg > :not(.nyc-page-bg) {
+  position: relative;
+  z-index: 1;
+}
+section.nyc-has-scenic-bg .section-head,
+section.nyc-has-scenic-bg.manifesto-hero .wrap,
+section.nyc-has-scenic-bg .contact-grid > div:first-child {
+  background: rgba(255, 251, 243, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 26px 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 18px 42px -20px rgba(15, 23, 42, 0.35);
+}
+section.nyc-has-scenic-bg .daily-head-row {
+  gap: 18px;
+}
+section.nyc-has-scenic-bg .section-head h1,
+section.nyc-has-scenic-bg .section-head h2,
+section.nyc-has-scenic-bg.manifesto-hero h1,
+section.nyc-has-scenic-bg .contact-grid > div:first-child h2 {
+  color: #030712;
+}
+section.nyc-has-scenic-bg .section-head .lead,
+section.nyc-has-scenic-bg.manifesto-hero .lead,
+section.nyc-has-scenic-bg .contact-grid > div:first-child .lead,
+section.nyc-has-scenic-bg .contact-points {
+  color: #1e293b;
+  font-weight: 500;
+}
+section.nyc-has-scenic-bg .card,
+section.nyc-has-scenic-bg .faq details,
+section.nyc-has-scenic-bg .daily-card,
+section.nyc-has-scenic-bg .composer-panel,
+section.nyc-has-scenic-bg .contact-form,
+section.nyc-has-scenic-bg form.card {
+  background: rgba(255, 253, 249, 0.96);
+  box-shadow: 0 16px 36px -20px rgba(15, 23, 42, 0.32);
+}
+@media (max-width: 640px) {
+  section.nyc-has-scenic-bg .section-head,
+  section.nyc-has-scenic-bg.manifesto-hero .wrap,
+  section.nyc-has-scenic-bg .contact-grid > div:first-child {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
 }
 .hero-photo img,
 #about .about-grid > img {
@@ -554,6 +653,7 @@ body > header.nyc-scrolled { box-shadow: 0 10px 28px -18px rgba(3, 7, 18, 0.18);
     animation: none !important;
   }
   .nyc-hero-bg,
+  .nyc-page-bg,
   .nyc-beliefs-bg {
     transform: none !important;
     transition: none !important;

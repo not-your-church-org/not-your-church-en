@@ -60,6 +60,23 @@ h2 {
 }
 p { margin: 0 0 1em; }
 
+main {
+  position: relative;
+  padding: 48px 0 64px;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.34) 100%),
+    var(--legal-bg, none) center / cover no-repeat fixed;
+}
+article.doc {
+  background: rgba(255, 252, 246, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 22px 50px -24px rgba(15, 23, 42, 0.38);
+}
+article.doc p, article.doc li { color: #1f2937; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .eyebrow {
   display: inline-block;

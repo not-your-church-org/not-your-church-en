@@ -119,6 +119,25 @@
     }
   }
 
+  /* 2b. Distinct scenic photo backdrop for every subpage (How, About, Daily, FAQ, Contact) */
+  function enhancePageBackdrop() {
+    if (document.querySelector("section.hero")) return;
+    const target = document.querySelector("main > section:first-of-type");
+    if (!target || target.querySelector(".nyc-page-bg")) return;
+    const p = (window.location.pathname || "").toLowerCase();
+    let photo = PHOTOS.mountain;
+    if (p.includes("/about")) photo = PHOTOS.forest;
+    else if (p.includes("/daily")) photo = PHOTOS.morning;
+    else if (p.includes("/faq")) photo = PHOTOS.ocean;
+    else if (p.includes("/contact")) photo = PHOTOS.field;
+    else if (p.includes("/how")) photo = PHOTOS.mountain;
+    target.classList.add("nyc-has-scenic-bg");
+    const bg = makeImg(photo, "", "nyc-page-bg");
+    bg.setAttribute("aria-hidden", "true");
+    bg.loading = "eager";
+    target.prepend(bg);
+  }
+
   /* 3. How-it-works 3 cards */
   function enhanceHowCards() {
     const cards = document.querySelectorAll("#how .grid-3 .card");
@@ -423,6 +442,7 @@
   function run() {
     initScrollBar();
     enhanceHero();
+    enhancePageBackdrop();
     enhanceHowCards();
     enhanceAbout();
     enhanceDaily();
