@@ -730,3 +730,99 @@ main > section.alt {
       url("./img/editorial/hero-open-door.webp") center / cover no-repeat;
   }
 }
+
+/* === About page rich editorial backgrounds (high contrast) === */
+main > section.manifesto-jesus {
+  background:
+    linear-gradient(120deg, rgba(250, 246, 238, 0.90) 0%, rgba(244, 237, 224, 0.84) 100%),
+    url("./img/editorial/morning.webp") center / cover no-repeat;
+  color: #14191f;
+}
+main > section.manifesto-jesus .manifesto-jesus-grid > div {
+  background: rgba(255, 253, 249, 0.82);
+  padding: 28px 32px;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 25, 31, 0.08);
+}
+main > section.manifesto-jesus .manifesto-jesus-visual {
+  background:
+    linear-gradient(160deg, rgba(18, 28, 25, 0.22), rgba(18, 28, 25, 0.42)),
+    url("./img/editorial/mountain.webp") center / cover no-repeat !important;
+  border: 1px solid rgba(20, 25, 31, 0.12) !important;
+  border-style: solid !important;
+  min-height: 240px;
+}
+main > section.manifesto-jesus .manifesto-jesus-visual svg,
+main > section.manifesto-jesus .manifesto-jesus-visual span {
+  opacity: 0.9;
+  color: #fffdf7;
+}
+main > section.manifesto-disclaimer {
+  background:
+    linear-gradient(135deg, rgba(248, 243, 233, 0.93) 0%, rgba(241, 233, 218, 0.88) 100%),
+    url("./img/editorial/study.webp") center / cover no-repeat;
+  color: #14191f;
+}
+main > section.manifesto-disclaimer .manifesto-disclaimer-inner {
+  background: rgba(255, 253, 249, 0.86);
+  padding: 36px 40px;
+  border-radius: 18px;
+  border: 1px solid rgba(20, 25, 31, 0.08);
+}
+main > section#about {
+  background:
+    linear-gradient(140deg, rgba(250, 247, 241, 0.92) 0%, rgba(241, 235, 224, 0.88) 100%),
+    url("./img/editorial/books.webp") center / cover no-repeat;
+  color: #14191f;
+}
+main > section#about .about-grid,
+main > section#about .wrap > div {
+  background: rgba(255, 253, 249, 0.90);
+  border-radius: 20px;
+  padding: 32px;
+  border: 1px solid rgba(20, 25, 31, 0.08);
+}
+main > section.manifesto-jesus :is(h2, h3, strong),
+main > section.manifesto-disclaimer :is(h2, h3, strong, blockquote),
+main > section#about :is(h2, h3, strong, blockquote) {
+  color: #0f172a;
+}
+main > section.manifesto-jesus p,
+main > section.manifesto-disclaimer p,
+main > section#about p {
+  color: #27323f;
+}
+
+/* === Archive / Daily long essays: horizontal full-width reading layout === */
+.nyc-post-list,
+.daily-grid,
+#dailyPostsList {
+  grid-template-columns: 1fr !important;
+  gap: 28px;
+}
+.nyc-post-card,
+.daily-grid > *,
+#dailyPostsList > * {
+  width: 100%;
+  max-width: 100%;
+  padding: 34px 40px;
+  background: rgba(255, 253, 249, 0.96);
+}
+.nyc-post-card p,
+.nyc-post-card .nyc-post-body,
+.daily-grid > * p,
+#dailyPostsList > * p {
+  max-width: 82ch;
+  line-height: 1.75;
+  color: #1f2937;
+}
+@media (max-width: 700px) {
+  .nyc-post-card {
+    padding: 24px 20px;
+  }
+  main > section.manifesto-disclaimer .manifesto-disclaimer-inner,
+  main > section#about .about-grid,
+  main > section#about .wrap > div {
+    padding: 22px 18px;
+  }
+}
