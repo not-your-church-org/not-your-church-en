@@ -1,14 +1,13 @@
 # "Not Your Church" — English Edition
 
-English-only static website for **"Not Your Church"**, founded by Constantin Daniel Ziegler (M.A. Theology) — offering Free Intro Calls (via Cal.com), Small Circles, One-on-One conversations, Daily Reflections, and seamless integration with the companion local-library reflection app [Not Your Bible Chat](https://not-your-church-org.github.io/not-your-bible-chat/).
+English-only static website for **"Not Your Church"**, founded by Constantin Daniel Ziegler (M.A. Theology) — offering Free Intro Calls (via Cal.com), Small Circles, One-on-One conversations, and Daily Reflections.
 
 - **Live Website:** https://not-your-church-org.github.io/not-your-church-en/
-- **Admin Studio (Live GitHub CMS):** https://not-your-church-org.github.io/not-your-church-en/daily/?admin=1
 
 ## Highlights
 - **Pure English SEO (`8` public URLs):** clean English pages (`/`, `/how/`, `/about/`, `/daily/`, `/faq/`, `/contact/`, `/privacy.html`, `/terms.html`) with self-referencing `<link rel="canonical">`, `og:url`, and `sitemap.xml`.
 - **Privacy-First & GDPR-Friendly:** 100% self-hosted `woff2` variable fonts (`Fraunces` & `Plus Jakarta Sans`) and local `WebP` editorial photography — **zero** Google Fonts requests, **zero** Unsplash requests, **zero** advertising trackers.
-- **Zero-Build Content Editing:** edit or add Daily Reflections (`content/daily-posts.json`) and page text overrides (`content/site-text.json`) either visually in **Admin Studio** (`daily/?admin=1` with a GitHub Fine-Grained Token) or directly on GitHub.
+- **Zero-Build Content Editing:** edit or add Daily Reflections (`content/daily-posts.json`) and page text overrides (`content/site-text.json`) directly on GitHub.
 - **Automated Quality Gate & Auto-Deploy (GitHub Actions):** runs `node scripts/check-site.mjs` on every push/PR (verifying `0` broken links, `0` missing `alt` attributes, `0` external font/image trackers, valid JSON content, favicon + `404.html`, and `noindex` on `investors.html`) and deploys to GitHub Pages.
 
 ## Project Structure
@@ -20,7 +19,7 @@ content/daily-posts.json                           Daily reflections (editable v
 content/site-text.json                             Optional page text overrides (editable via Admin Studio)
 CONTENT-GUIDE.md                                   Step-by-step editing guide (English)
 site.css, legal.css, visuals.css                   Shared stylesheets (self-hosted fonts)
-site.js, visuals.js                                App wiring, GitHub Admin Studio, booking & forms
+site.js, visuals.js                                App wiring, booking & forms
 fonts/                                             Self-hosted Fraunces & Plus Jakarta Sans woff2
 img/editorial/                                     Local WebP editorial photography
 scripts/check-site.mjs                             Link, SEO, JSON, accessibility & privacy checker

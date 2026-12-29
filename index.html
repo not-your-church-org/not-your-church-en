@@ -166,49 +166,7 @@
         </div>
         <div class="nyc-guide-foot">
           <a href="https://cal.com/notyourchurch/15min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Book a free intro call</a>
-          <a href="https://not-your-church-org.github.io/not-your-bible-chat/blog/?topic=all" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Read free articles ↗</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LATEST 3 ARTICLES -->
-  <section id="latest-articles">
-    <div class="wrap">
-      <div class="nyc-latest-head">
-        <h2>Latest articles from the blog</h2>
-        <a href="https://not-your-church-org.github.io/not-your-bible-chat/blog/?topic=all" target="_blank" rel="noopener noreferrer">All articles &rarr;</a>
-      </div>
-      <div class="nyc-post-list">
-        <article class="nyc-post-card">
-          <div class="nyc-post-meta">
-            <span class="nyc-post-tag">Community</span>
-            <time datetime="2026-12-14">December 14, 2026</time> &bull; 3 min read
-          </div>
-          <h3><a href="https://not-your-church-org.github.io/not-your-bible-chat/blog/article.html?slug=church-hurt" target="_blank" rel="noopener noreferrer">When church hurts</a></h3>
-          <p>Faith, community, and institutional authority are not the same thing.</p>
-          <a href="https://not-your-church-org.github.io/not-your-bible-chat/blog/article.html?slug=church-hurt" class="nyc-read-more" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
-        </article>
-
-        <article class="nyc-post-card">
-          <div class="nyc-post-meta">
-            <span class="nyc-post-tag">Practice</span>
-            <time datetime="2026-12-14">December 14, 2026</time> &bull; 3 min read
-          </div>
-          <h3><a href="https://not-your-church-org.github.io/not-your-bible-chat/blog/article.html?slug=anxiety-and-peace" target="_blank" rel="noopener noreferrer">Anxiety and peace without clichés</a></h3>
-          <p>Faith can accompany psychological and medical care rather than compete with it.</p>
-          <a href="https://not-your-church-org.github.io/not-your-bible-chat/blog/article.html?slug=anxiety-and-peace" class="nyc-read-more" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
-        </article>
-
-        <article class="nyc-post-card">
-          <div class="nyc-post-meta">
-            <span class="nyc-post-tag">Doubt</span>
-            <time datetime="2026-12-14">December 14, 2026</time> &bull; 3 min read
-          </div>
-          <h3><a href="https://not-your-church-org.github.io/not-your-bible-chat/blog/article.html?slug=when-god-seems-silent" target="_blank" rel="noopener noreferrer">When God seems silent</a></h3>
-          <p>Silence does not automatically mean abandonment; biblical literature preserves lament without forcing quick certainty.</p>
-          <a href="https://not-your-church-org.github.io/not-your-bible-chat/blog/article.html?slug=when-god-seems-silent" class="nyc-read-more" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
-        </article>
       </div>
     </div>
   </section>
@@ -243,104 +201,6 @@
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
           <a href="#" id="btnBlogExternal" class="btn btn-ghost" style="display:none;" target="_blank" rel="noopener noreferrer"></a>
-          <button type="button" class="btn btn-primary admin-only" id="btnToggleComposer" data-i18n="btnNewPost">+ New post</button>
-        </div>
-      </div>
-
-      <!-- Admin Content Studio (?admin=1) -->
-      <div class="composer-panel" id="postComposer">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
-          <div>
-            <div style="font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">GitHub Live Publishing · not-your-church-en</div>
-            <h3 data-i18n="composerHeading" style="margin:4px 0 0;">Publish a new reflection</h3>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn btn-ghost" id="btnDownloadPostsJson" style="padding:8px 14px;font-size:.85rem;">⬇ Download daily-posts.json</button>
-            <a class="btn btn-ghost" href="https://github.com/not-your-church-org/not-your-church-en/edit/main/content/daily-posts.json" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;font-size:.85rem;">Edit on GitHub ↗</a>
-            <button type="button" class="btn btn-ghost" id="btnGhLogout" style="display:none;padding:8px 14px;font-size:.85rem;">Sign out</button>
-          </div>
-        </div>
-
-        <div id="ghAuthBox" style="padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--bg);margin-bottom:16px;">
-          <div id="ghStateText" style="font-size:.88rem;font-weight:600;margin-bottom:8px;">Paste your GitHub Token (Contents: Read &amp; Write for not-your-church-en) to publish live, or edit locally and download the JSON file.</div>
-          <div id="ghLoginRow" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="password" id="ghTokenInput" placeholder="Paste GitHub Token (github_pat_... or ghp_...)" style="flex:1;min-width:200px;margin:0;" />
-            <button type="button" class="btn btn-primary" id="btnGhUnlock">Unlock Admin</button>
-          </div>
-          <details style="margin-top:8px;font-size:.82rem;color:var(--muted);">
-            <summary style="cursor:pointer;font-weight:600;">How to get a GitHub Token (60-second setup)</summary>
-            <ol style="margin:6px 0 0 18px;line-height:1.6;">
-              <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-Grained Tokens</a>.</li>
-              <li>Under <strong>Repository access</strong>, select <strong>Only select repositories</strong> → <code>not-your-church-en</code>.</li>
-              <li>Under <strong>Permissions → Contents</strong>, choose <strong>Read and write</strong>, then click <strong>Generate token</strong>.</li>
-              <li>Paste the token above and click <strong>Unlock Admin</strong>.</li>
-            </ol>
-          </details>
-          <p class="form-status" id="ghAuthStatus" role="status" style="margin:6px 0 0;"></p>
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="adminModeTabs">
-          <button type="button" class="btn btn-primary" data-admin-tab="posts" id="tabAdminPosts" style="padding:8px 16px;font-size:.88rem;">Daily Reflections</button>
-          <button type="button" class="btn btn-ghost" data-admin-tab="texts" id="tabAdminTexts" style="padding:8px 16px;font-size:.88rem;">Edit Page Texts</button>
-        </div>
-
-        <div id="adminTabPosts">
-          <input type="hidden" id="postEditIndex" value="" />
-          <div class="composer-row">
-            <div>
-              <label for="postDateInput" data-i18n="lblPostDate">Date</label>
-              <input type="text" id="postDateInput" placeholder="e.g. December 21, 2026" />
-            </div>
-            <div>
-              <label for="postTitleInput" data-i18n="lblPostTitle">Title</label>
-              <input type="text" id="postTitleInput" placeholder="Reflection title..." />
-            </div>
-          </div>
-          <label for="postImageInput">Photo (optional)</label>
-          <select id="postImageInput">
-            <option value="">No photo</option>
-            <option value="bible">bible</option>
-            <option value="books">books</option>
-            <option value="coffee">coffee</option>
-            <option value="community">community</option>
-            <option value="field">field</option>
-            <option value="forest">forest</option>
-            <option value="friends">friends</option>
-            <option value="healing">healing</option>
-            <option value="journal">journal</option>
-            <option value="library">library</option>
-            <option value="morning">morning</option>
-            <option value="mountain">mountain</option>
-            <option value="ocean">ocean</option>
-            <option value="podcast">podcast</option>
-            <option value="rain">rain</option>
-            <option value="stars">stars</option>
-            <option value="study">study</option>
-            <option value="sunrise">sunrise</option>
-            <option value="talk">talk</option>
-          </select>
-          <label for="postBodyInput" data-i18n="lblPostBody">Reflection</label>
-          <textarea id="postBodyInput" rows="6" placeholder="Write paragraphs separated by a blank line..."></textarea>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-            <button type="button" class="btn btn-primary" id="btnPublishPost" data-i18n="btnPublishPost">Publish post</button>
-            <button type="button" class="btn btn-ghost" id="btnCancelPostEdit" style="display:none;">Cancel edit</button>
-            <button type="button" class="btn btn-ghost" id="btnExportSnippet" data-i18n="btnExportSnippet">Export JSON</button>
-          </div>
-          <p class="form-status" id="composerStatus" role="status"></p>
-          <textarea class="snippet-box" id="postSnippetBox" readonly></textarea>
-        </div>
-
-        <div id="adminTabTexts" style="display:none;">
-          <label for="siteTextKeySelect">Select section / text to edit</label>
-          <select id="siteTextKeySelect"></select>
-          <label for="siteTextValueInput">Text value</label>
-          <textarea id="siteTextValueInput" rows="4"></textarea>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-            <button type="button" class="btn btn-primary" id="btnSaveSiteText">Save page text</button>
-            <button type="button" class="btn btn-ghost" id="btnResetSiteText">Reset to original</button>
-            <button type="button" class="btn btn-ghost" id="btnDownloadSiteText">⬇ Download site-text.json</button>
-          </div>
-          <p class="form-status" id="siteTextStatus" role="status"></p>
         </div>
       </div>
 
@@ -499,7 +359,6 @@
         <a href="https://draghiciu75-svg.github.io/not-your-church/the-open-door.html" target="_blank" rel="noopener noreferrer">The Open Door ↗</a>
         <a href="#pastor-daily" data-i18n="footDaily">Daily devotional</a>
         <a href="faq/index.html" data-i18n="footFaq">FAQ</a>
-        <a href="https://not-your-church-org.github.io/not-your-bible-chat/?lang=en" target="_blank" rel="noopener noreferrer">Bible Chat</a>
         <a href="terms.html" data-i18n="footTerms">Terms &amp; Refunds</a>
         <a href="privacy.html" data-i18n="footPrivacy">Privacy</a>
       </div>

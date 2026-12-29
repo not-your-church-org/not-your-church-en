@@ -530,9 +530,6 @@ const ALL_LANGS = ["en"];
       const bodyStr = joinParagraphs(post.body);
       art.className = "daily-card" + (i === 0 ? " featured-post" : "") + (thumb ? " has-thumb" : "");
       const badge = i === 0 ? t.dailyBadgeToday : t.dailyBadgeArchive;
-      const low = `${post.title} ${bodyStr}`.toLowerCase();
-      const chatTopic = /hurt|church|waiter|trauma/.test(low) ? "church_hurt" : /peace|anxiet|war|weapon|calm/.test(low) ? "anxiety" : /doubt|ego|atheist|fanatic/.test(low) ? "doubt" : "reflection";
-      const chatUrl = `https://not-your-church-org.github.io/not-your-bible-chat/?topic=${chatTopic}&lang=en`;
       art.innerHTML = `
         ${thumb}
         <div class="daily-meta">
@@ -544,7 +541,6 @@ const ALL_LANGS = ["en"];
         <div class="daily-foot">
           <span>${escapeHtml(t.postAuthor)}</span>
           <div class="daily-share">
-            <a class="pill-btn" href="${chatUrl}" target="_blank" rel="noopener noreferrer">Bible Chat ↗</a>
             <button type="button" class="pill-btn" data-share="Instagram">Instagram</button>
             <button type="button" class="pill-btn" data-share="TikTok">TikTok</button>
             <button type="button" class="pill-btn admin-only" data-edit="${i}">Edit</button>
@@ -675,15 +671,7 @@ const ALL_LANGS = ["en"];
     valEl.value = dict[sel.value] || "";
   }
 
-  // Admin Mode (?admin=1)
-  if (new URLSearchParams(window.location.search).get("admin") === "1") {
-    document.body.classList.add("is-admin");
-    const panel = document.getElementById("postComposer");
-    if (panel) panel.classList.add("open");
-    updateGhAuthUI();
-    populateSiteTextEditor();
-    if (ghToken) verifyGitHubToken(ghToken, true);
-  }
+  // Public build: in-browser GitHub publisher (?admin=1) is disabled and removed from public pages.
   document.getElementById("btnToggleComposer")?.addEventListener("click", () => {
     document.getElementById("postComposer")?.classList.toggle("open");
   });
