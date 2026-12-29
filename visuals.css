@@ -666,3 +666,39 @@ body > header.nyc-scrolled { box-shadow: 0 10px 28px -18px rgba(3, 7, 18, 0.18);
 .guiding-thought span[data-gl="en"]{display:block}
 html[lang^="ro"] .guiding-thought span[data-gl="ro"],html[lang^="de"] .guiding-thought span[data-gl="de"]{display:block}
 html[lang^="ro"] .guiding-thought span[data-gl="ro"]~span[data-gl="en"],html[lang^="de"] .guiding-thought span[data-gl="en"]{display:none}
+
+/* Site-wide atmospheric background — open courtyard door, high-contrast scrim */
+body {
+  position: relative;
+  background-color: #f6f3ed;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(246, 243, 237, 0.89) 0%, rgba(246, 243, 237, 0.84) 55%, rgba(246, 243, 237, 0.90) 100%),
+    url("./img/editorial/hero-open-door.webp") center / cover no-repeat;
+}
+.hero,
+.nyc-page-hero {
+  background:
+    linear-gradient(90deg, rgba(18, 28, 25, 0.88) 0%, rgba(18, 28, 25, 0.72) 52%, rgba(18, 28, 25, 0.36) 100%),
+    url("./img/editorial/hero-open-door.webp") right center / cover no-repeat;
+}
+main > section:not(.hero):not(.nyc-page-hero) {
+  background-color: rgba(255, 254, 250, 0.88);
+}
+main > section.alt {
+  background-color: rgba(242, 237, 228, 0.88);
+}
+@media (max-width: 760px) {
+  .hero,
+  .nyc-page-hero {
+    background:
+      linear-gradient(180deg, rgba(18, 28, 25, 0.88) 0%, rgba(18, 28, 25, 0.78) 100%),
+      url("./img/editorial/hero-open-door.webp") center / cover no-repeat;
+  }
+}
