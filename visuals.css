@@ -688,8 +688,36 @@ body::before {
     linear-gradient(90deg, rgba(18, 28, 25, 0.88) 0%, rgba(18, 28, 25, 0.72) 52%, rgba(18, 28, 25, 0.36) 100%),
     url("./img/editorial/hero-open-door.webp") right center / cover no-repeat;
 }
-main > section:not(.hero):not(.nyc-page-hero) {
+main > section:not(.hero):not(.nyc-page-hero):not(.manifesto-band):not(.beliefs) {
   background-color: rgba(255, 254, 250, 0.88);
+}
+main > section.manifesto-band {
+  background: linear-gradient(135deg, rgba(3, 7, 18, 0.96) 0%, rgba(15, 23, 42, 0.92) 100%);
+  color: #fffdf7;
+}
+main > section.manifesto-band h2 { color: #fffdf7; }
+main > section.manifesto-band p { color: rgba(255, 253, 247, 0.92); }
+main > section.manifesto-band p:last-child { color: #fbbf24; }
+main > section.beliefs {
+  background-color: #0b1322;
+  color: #f8fafc;
+}
+main > section.beliefs .nyc-beliefs-bg {
+  opacity: 0.42;
+}
+main > section.beliefs h2,
+main > section.beliefs h3,
+main > section.beliefs .belief h3 {
+  color: #fffdf7;
+}
+main > section.beliefs p,
+main > section.beliefs .lead,
+main > section.beliefs .belief p {
+  color: rgba(241, 245, 249, 0.92);
+}
+main > section.beliefs .belief {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 main > section.alt {
   background-color: rgba(242, 237, 228, 0.88);
