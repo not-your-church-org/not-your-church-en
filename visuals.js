@@ -119,11 +119,24 @@
     }
   }
 
-  /* 2b. Distinct scenic photo backdrop for every subpage (How, About, Daily, FAQ, Contact) */
+  /* 2b. Distinct scenic photo backdrops across homepage sections & all subpages */
+  function applyScenic(el, photoUrl) {
+    if (!el || el.dataset.nycScenic) return;
+    el.dataset.nycScenic = "1";
+    el.classList.add("nyc-has-scenic-bg");
+    el.style.setProperty("--nyc-scenic-url", `url("${photoUrl}")`);
+  }
+
   function enhancePageBackdrop() {
-    if (document.querySelector("section.hero")) return;
+    if (document.querySelector("section.hero")) {
+      applyScenic(document.querySelector("section#how"), PHOTOS.mountain);
+      applyScenic(document.querySelector("section#pastor-daily"), PHOTOS.morning);
+      applyScenic(document.querySelector("section#faq"), PHOTOS.ocean);
+      applyScenic(document.querySelector("section#contact"), PHOTOS.field);
+      return;
+    }
     const target = document.querySelector("main > section:first-of-type");
-    if (!target || target.querySelector(".nyc-page-bg")) return;
+    if (!target) return;
     const p = (window.location.pathname || "").toLowerCase();
     let photo = PHOTOS.mountain;
     if (p.includes("/about")) photo = PHOTOS.forest;
@@ -131,11 +144,7 @@
     else if (p.includes("/faq")) photo = PHOTOS.ocean;
     else if (p.includes("/contact")) photo = PHOTOS.field;
     else if (p.includes("/how")) photo = PHOTOS.mountain;
-    target.classList.add("nyc-has-scenic-bg");
-    const bg = makeImg(photo, "", "nyc-page-bg");
-    bg.setAttribute("aria-hidden", "true");
-    bg.loading = "eager";
-    target.prepend(bg);
+    applyScenic(target, photo);
   }
 
   /* 3. How-it-works 3 cards */

@@ -85,34 +85,23 @@ section.hero .lead {
   box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.28);
 }
 
-/* ---------- Distinct Scenic Photo Backdrop for All Subpages ---------- */
+/* ---------- Distinct Scenic Photo Backdrop for All Subpages & Homepage Sections ---------- */
 section.nyc-has-scenic-bg {
   position: relative;
   overflow: hidden;
   background-color: #1e293b;
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.16) 0%, rgba(15, 23, 42, 0.28) 100%),
+    var(--nyc-scenic-url, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
-.nyc-page-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.72;
-  pointer-events: none;
-  z-index: 0;
-  filter: saturate(0.95) brightness(0.96);
-}
-section.nyc-has-scenic-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.28) 100%);
-}
-section.nyc-has-scenic-bg > :not(.nyc-page-bg) {
-  position: relative;
-  z-index: 1;
+@media (max-width: 900px) {
+  section.nyc-has-scenic-bg {
+    background-attachment: scroll;
+  }
 }
 section.nyc-has-scenic-bg .section-head,
 section.nyc-has-scenic-bg.manifesto-hero .wrap,
@@ -124,6 +113,12 @@ section.nyc-has-scenic-bg .contact-grid > div:first-child {
   border-radius: 20px;
   border: 1px solid rgba(15, 23, 42, 0.1);
   box-shadow: 0 18px 42px -20px rgba(15, 23, 42, 0.35);
+}
+section.nyc-has-scenic-bg .nyc-guide-box {
+  background: rgba(255, 252, 246, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 22px 48px -22px rgba(15, 23, 42, 0.35);
 }
 section.nyc-has-scenic-bg .daily-head-row {
   gap: 18px;
@@ -149,6 +144,10 @@ section.nyc-has-scenic-bg .contact-form,
 section.nyc-has-scenic-bg form.card {
   background: rgba(255, 253, 249, 0.96);
   box-shadow: 0 16px 36px -20px rgba(15, 23, 42, 0.32);
+}
+section.nyc-has-scenic-bg .daily-card p,
+section.nyc-has-scenic-bg .faq details p {
+  color: #1f2937;
 }
 @media (max-width: 640px) {
   section.nyc-has-scenic-bg .section-head,
